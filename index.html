@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitochondros | Health Economics </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Crimson Pro', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'think-blue': '#1e3a5f',
+                        'think-dark': '#0f172a',
+                        'think-gold': '#d4af37',
+                        'think-stone': '#f5f5f0',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .prose-custom p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.15) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-300 bg-slate-950 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-slate-900/95 backdrop-blur-md border-b border-slate-800 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <!-- Mitochondros Minimalist Logo -->
+                    <svg viewBox="0 0 40 40" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Outer membrane -->
+                        <ellipse cx="20" cy="20" rx="14" ry="10" stroke="#60a5fa" stroke-width="2" fill="none"/>
+                        <!-- Inner membrane/cristae folds suggesting M -->
+                        <path d="M12 20 Q16 14, 20 20 T28 20" stroke="#60a5fa" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M12 20 Q16 26, 20 20 T28 20" stroke="#60a5fa" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                        <!-- Center node representing power/nexus -->
+                        <circle cx="20" cy="20" r="3" fill="#d4af37"/>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg font-semibold text-blue-400 leading-none tracking-[0.15em] uppercase">Mitochondros</span>
+                        <span class="text-xs text-slate-400 tracking-wider uppercase mt-1">Political Economy of Global Health</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#research" class="text-sm font-medium text-slate-400 hover:text-blue-400 transition-colors">Research</a>
+                    <a href="#analysis" class="text-sm font-medium text-slate-400 hover:text-blue-400 transition-colors">Analysis</a>
+                    <a href="#publications" class="text-sm font-medium text-slate-400 hover:text-blue-400 transition-colors">Publications</a>
+                    <a href="#about" class="text-sm font-medium text-slate-400 hover:text-blue-400 transition-colors">About</a>
+                    <button class="bg-think-blue text-white px-5 py-2.5 text-sm font-medium rounded-sm hover:bg-blue-900 transition-colors flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        Subscribe
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-think-blue p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#research" class="block px-3 py-3 text-base font-medium text-slate-400 hover:text-blue-400 hover:bg-slate-800/50">Research</a>
+                <a href="#analysis" class="block px-3 py-3 text-base font-medium text-slate-400 hover:text-blue-400 hover:bg-slate-800/50">Analysis</a>
+                <a href="#publications" class="block px-3 py-3 text-base font-medium text-slate-400 hover:text-blue-400 hover:bg-slate-800/50">Publications</a>
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-slate-400 hover:text-blue-400 hover:bg-slate-800/50">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 bg-slate-900 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-900/30 border border-blue-800/50 rounded-full text-sm font-medium text-blue-300">
+                        <span class="w-2 h-2 bg-think-gold rounded-full animate-pulse"></span>
+                        Independent Analysis & Research
+                    </div>
+                    
+                    <h1 class="font-serif text-5xl lg:text-6xl font-bold text-slate-100 leading-tight">
+                        The <span class="italic text-blue-400">Power Structures</span> of Global Health
+                    </h1>
+                    
+                    <p class="text-lg text-slate-400 leading-relaxed max-w-xl">
+                        Critical analysis of power structures, financial flows, and policy mechanisms shaping global health governance. Independent research at the intersection of political economy, public health, and international relations.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#research" class="inline-flex items-center gap-2 bg-think-blue text-white px-8 py-4 text-sm font-semibold rounded-sm hover:bg-blue-900 transition-all shadow-lg hover:shadow-xl">
+                            Explore Research
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#about" class="inline-flex items-center gap-2 border-2 border-slate-300 text-slate-700 px-8 py-4 text-sm font-semibold rounded-sm hover:border-think-blue hover:text-think-blue transition-all">
+                            About the Institute
+                        </a>
+                    </div>
+
+                    >
+                    <div class="flex items-center gap-6 pt-4 text-sm text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-think-gold"></i>
+                            <span class="text-slate-400">Independent</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="activity" class="w-4 h-4 text-think-gold"></i>
+                            <span class="text-slate-400">Power Analysis</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="lock" class="w-4 h-4 text-think-gold"></i>
+                            <span class="text-slate-400">Single-Authored</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-100 to-slate-100 rounded-lg blur-2xl opacity-50"></div>
+                    <img src="https://static.photos/office/800x600/42" alt="Global Health Research" class="relative rounded-lg shadow-2xl w-full object-cover h-[500px] grayscale hover:grayscale-0 transition-all duration-700">
+                    
+                    <!-- Floating Stat Card -->
+                    <div class="absolute -bottom-6 -left-6 bg-slate-800 p-6 rounded-lg shadow-2xl border border-slate-700 max-w-xs">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-blue-900/50 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="file-text" class="w-6 h-6 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-slate-100">50+</p>
+                                <p class="text-sm text-slate-400">Peer-reviewed publications analyzing health governance mechanisms</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Focus Areas -->
+    <section id="research" class="py-20 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-serif text-3xl lg:text-4xl font-bold text-slate-100 mb-4">Research Domains</h2>
+                <p class="text-slate-400 text-lg">Investigating the structural determinants of health inequity through rigorous political economic analysis</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group p-8 border border-slate-800 rounded-sm hover:border-blue-600 hover:shadow-lg hover:shadow-blue-900/20 transition-all duration-300 bg-slate-900">
+                    <div class="w-14 h-14 bg-blue-900/30 rounded-sm flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
+                        <i data-lucide="landmark" class="w-7 h-7 text-blue-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-100 mb-3">Health Governance</h3>
+                    <p class="text-slate-400 leading-relaxed mb-4">
+                        Analysis of WHO, World Bank, and IMF structural influence on national health policy formulation and implementation.
+                    </p>
+                    <a href="#" class="inline-flex items-center text-sm font-semibold text-blue-400 hover:gap-2 transition-all">
+                        View Research <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group p-8 border border-slate-800 rounded-sm hover:border-blue-600 hover:shadow-lg hover:shadow-blue-900/20 transition-all duration-300 bg-slate-900">
+                    <div class="w-14 h-14 bg-blue-900/30 rounded-sm flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
+                        <i data-lucide="pill" class="w-7 h-7 text-blue-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-100 mb-3">Pharmaceutical Markets</h3>
+                    <p class="text-slate-400 leading-relaxed mb-4">
+                        Critical examination of IP regimes, pricing mechanisms, and access to medicines in low-income contexts.
+                    </p>
+                    <a href="#" class="inline-flex items-center text-sm font-semibold text-blue-400 hover:gap-2 transition-all">
+                        View Research <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group p-8 border border-slate-800 rounded-sm hover:border-blue-600 hover:shadow-lg hover:shadow-blue-900/20 transition-all duration-300 bg-slate-900">
+                    <div class="w-14 h-14 bg-blue-900/30 rounded-sm flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
+                        <i data-lucide="wallet" class="w-7 h-7 text-blue-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-100 mb-3">Financialization</h3>
+                    <p class="text-slate-400 leading-relaxed mb-4">
+                        Investigating private capital, impact investing, and the commodification of global health interventions.
+                    </p>
+                    <a href="#" class="inline-flex items-center text-sm font-semibold text-blue-400 hover:gap-2 transition-all">
+                        View Research <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Analysis -->
+    <section id="analysis" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-blue-400 font-semibold text-sm tracking-wider uppercase mb-2 block">Latest Analysis</span>
+                    <h2 class="font-serif text-3xl lg:text-4xl font-bold text-slate-100">Recent Publications</h2>
+                </div>
+                <a href="#" class="inline-flex items-center text-sm font-semibold text-blue-400 hover:gap-2 transition-all">
+                    View All Publications <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                </a>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Main Featured Article -->
+                <article class="bg-slate-800 rounded-sm shadow-lg shadow-black/20 overflow-hidden group cursor-pointer border border-slate-700">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://static.photos/office/800x400/101" alt="Research Article" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-75">
+                        <div class="absolute top-4 left-4 bg-slate-900/90 backdrop-blur px-3 py-1 text-xs font-semibold text-blue-400 rounded-sm border border-slate-700">
+                            Working Paper
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <span>January 2024</span>
+                            <span class="w-1 h-1 bg-slate-600 rounded-full"></span>
+                            <span>15 min read</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-slate-100 mb-3 group-hover:text-blue-400 transition-colors">
+                            The Architecture of Pandemic Preparedness: Power Asymmetries in Global Health Security Governance
+                        </h3>
+                        <p class="text-slate-400 mb-6 line-clamp-3">
+                            An examination of how the new Pandemic Fund and revised International Health Regulations reinforce existing North-South dependencies while nominally promoting equity in health emergency preparedness.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-700">
+                            <span class="text-sm font-medium text-slate-500">Author: Principal Investigator</span>
+                            <span class="text-blue-400 font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                                Read Analysis <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Side Articles -->
+                <div class="space-y-6">
+                    <article class="bg-slate-800 p-6 rounded-sm shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transition-all cursor-pointer group border border-slate-700">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-20 h-20 bg-slate-700 rounded-sm overflow-hidden">
+                                <img src="https://static.photos/medical/200x200/55" alt="Thumbnail" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all brightness-75">
+                            </div>
+                            <div class="flex-1">
+                                <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Policy Brief</span>
+                                <h4 class="font-serif text-lg font-bold text-slate-100 mt-1 mb-2 group-hover:text-blue-400 transition-colors">
+                                    TRIPS Waivers and the Political Economy of Vaccine Nationalism
+                                </h4>
+                                <p class="text-sm text-slate-400 line-clamp-2">
+                                    Analysis of intellectual property barriers during COVID-19 and the geopolitics of technology transfer.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-slate-800 p-6 rounded-sm shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transition-all cursor-pointer group border border-slate-700">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-20 h-20 bg-slate-700 rounded-sm overflow-hidden">
+                                <img src="https://static.photos/finance/200x200/78" alt="Thumbnail" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all brightness-75">
+                            </div>
+                            <div class="flex-1">
+                                <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Commentary</span>
+                                <h4 class="font-serif text-lg font-bold text-slate-100 mt-1 mb-2 group-hover:text-blue-400 transition-colors">
+                                    Debt Distress and Health System Collapse in the Post-Pandemic Era
+                                </h4>
+                                <p class="text-sm text-slate-400 line-clamp-2">
+                                    Examining the relationship between sovereign debt restructuring and universal health coverage implementation.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-slate-800 p-6 rounded-sm shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transition-all cursor-pointer group border border-slate-700">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-20 h-20 bg-slate-700 rounded-sm overflow-hidden">
+                                <img src="https://static.photos/technology/200x200/92" alt="Thumbnail" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all brightness-75">
+                            </div>
+                            <div class="flex-1">
+                                <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Research Note</span>
+                                <h4 class="font-serif text-lg font-bold text-slate-100 mt-1 mb-2 group-hover:text-blue-400 transition-colors">
+                                    Digital Health Surveillance: Colonial Continuities in Data Extraction
+                                </h4>
+                                <p class="text-sm text-slate-400 line-clamp-2">
+                                    Critical perspectives on the political economy of health data monetization in low-resource settings.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <!-- Left: Bio -->
+                <div class="lg:col-span-8">
+                    <span class="text-blue-400 font-semibold text-sm tracking-wider uppercase mb-2 block">About</span>
+                    <h2 class="font-serif text-3xl lg:text-4xl font-bold text-slate-100 mb-8">Independent Scholarship in Global Health</h2>
+                    
+                    <div class="prose-custom font-serif text-lg text-slate-300">
+                        <p>
+                            The Institute for Global Health Political Economy operates as a sole-authored research entity dedicated to uncovering the structural determinants of health inequity. Through rigorous analysis of power relations, financial mechanisms, and governance structures, this platform challenges conventional narratives in global health policy.
+                        </p>
+                        <p>
+                            Drawing on critical political economy frameworks, the research published here examines how international financial institutions, multinational corporations, and geopolitical interests shape health outcomes across differentially positioned nation-states. The singular editorial authority ensures intellectual coherence and unwavering analytical independence.
+                        </p>
+                        <p>
+                            All content represents the sole intellectual output of the Principal Investigator, maintaining strict editorial control without external influence from funding bodies, institutional affiliations, or peer networks.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-sm border border-slate-800">
+                            <i data-lucide="graduation-cap" class="w-5 h-5 text-blue-400"></i>
+                            <span class="text-sm font-medium text-slate-300">PhD Political Economy</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-sm border border-slate-800">
+                            <i data-lucide="microscope" class="w-5 h-5 text-blue-400"></i>
+                            <span class="text-sm font-medium text-slate-300">15+ Years Research</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-sm border border-slate-800">
+                            <i data-lucide="book-open" class="w-5 h-5 text-blue-400"></i>
+                            <span class="text-sm font-medium text-slate-300">Peer Reviewed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact/Admin Info -->
+                <div class="lg:col-span-4">
+                    <div class="bg-slate-900 p-8 rounded-sm border border-slate-800 sticky top-24 shadow-lg shadow-black/20">
+                        <h3 class="font-serif text-xl font-bold text-slate-100 mb-6">Administrative Contact</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="user" class="w-5 h-5 text-blue-400 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-slate-200">Principal Investigator & Editor</p>
+                                    <p class="text-sm text-slate-500">Sole Administrator</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="mail" class="w-5 h-5 text-blue-400 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-slate-200">admin@mitochondros.org</p>
+                                    <p class="text-sm text-slate-500">Editorial inquiries only</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="shield" class="w-5 h-5 text-blue-400 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-slate-200">No Unsolicited Submissions</p>
+                                    <p class="text-sm text-slate-500">This platform does not accept external contributions</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-slate-800">
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                <strong class="text-slate-400">Administrative Notice:</strong> All content is authored, edited, and published by the sole administrator. No collaborative editing, guest contributions, or external revision requests are accepted.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-20 bg-slate-900 border-t border-slate-800 text-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <i data-lucide="send" class="w-12 h-12 text-think-gold mx-auto mb-6"></i>
+            <h2 class="font-serif text-3xl lg:text-4xl font-bold mb-4 text-slate-100">Research Digest</h2>
+            <p class="text-slate-400 text-lg mb-8 max-w-2xl mx-auto">
+                Receive notifications of new publications and analysis directly. No third-party distribution. Unsubscribe anytime.
+            </p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" onsubmit="event.preventDefault(); alert('Subscription feature - Admin configuration required');">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-sm bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                <button type="submit" class="px-8 py-4 bg-blue-600 text-white font-semibold rounded-sm hover:bg-blue-500 transition-colors">
+                    Subscribe
+                </button>
+            </form>
+            
+            <p class="text-sm text-slate-500 mt-4">
+                Administered solely by the Principal Investigator. No data sharing with external parties.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-think-dark text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg viewBox="0 0 40 40" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="20" cy="20" rx="14" ry="10" stroke="#60a5fa" stroke-width="2" fill="none"/>
+                            <path d="M12 20 Q16 14, 20 20 T28 20" stroke="#60a5fa" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path d="M12 20 Q16 26, 20 20 T28 20" stroke="#60a5fa" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                            <circle cx="20" cy="20" r="3" fill="#d4af37"/>
+                        </svg>
+                        <span class="font-serif text-lg font-bold text-white">Mitochondros</span>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-sm">
+                        Independent research entity analyzing the political economy of global health governance, pharmaceutical markets, and health system financing. The powerhouse of critical health policy analysis.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Research</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Working Papers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Policy Briefs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Data Sets</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Methodology</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Administration</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Editorial Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Admin Login</a></li>
+                        <li><span class="text-slate-500">© 2024 Sole Author</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-500">
+                    © 2024 Mitochondros. All rights reserved. Content represents sole authorship. No reproduction without permission.
+                </p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i data-lucide="rss" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
